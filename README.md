@@ -1,4 +1,3 @@
-=======
 # Detection of Fake Products Using Blockchain with Inner Quality Verification
 
 ## 📌 Introduction
