@@ -1,58 +1,66 @@
-# 🛡️ Detection of Fake Products Using Blockchain
+# Detection of Fake Products Using Blockchain with Inner Quality Verification
 
 ## 📌 Introduction
-Counterfeit products are a growing problem in global supply chains and e-commerce. They cause financial losses to manufacturers and pose serious risks to consumers, especially in industries like **pharmaceuticals, electronics, and luxury goods**.  
-This project leverages **Blockchain technology** to provide a **decentralized, transparent, and tamper-proof system** for product authentication. By storing product lifecycle data on the blockchain, consumers can easily verify authenticity and reduce fraud.
+Counterfeit products are a growing challenge in global supply chains and e-commerce. They cause financial losses to manufacturers and pose serious risks to consumers, especially in industries like **pharmaceuticals, electronics, and luxury goods**.  
+
+This project leverages **Blockchain technology** to provide a decentralized, transparent, and tamper-proof system for product authentication. By storing product lifecycle and inner quality data on the blockchain, consumers can easily verify authenticity and reduce fraud.
 
 ---
 
 ## 🚨 Problem Statement
 - Increasing circulation of counterfeit products in supply chains  
 - Lack of transparency and trust in product verification  
-- Need for a **secure, decentralized solution** to track and validate product authenticity  
+- Existing systems verify only external packaging, vulnerable to **product substitution attacks**  
+- Need for a secure, decentralized solution to validate **internal product attributes**
 
 ---
 
 ## 🎯 Objectives
 - Register product details securely on blockchain  
-- Assign unique identifiers (QR code / RFID / hash) to each product  
-- Track product lifecycle across manufacturers, distributors, and retailers  
+- Verify **internal product attributes** (secret codes, precision weight, visual signatures)  
+- Prevent product substitution attacks  
 - Enable consumers to verify authenticity in real time  
-- Detect fraud through mismatched or missing data  
+- Ensure tamper-proof verification records using smart contracts  
 
 ---
 
 ## 🛠️ Technologies Used
 - **Blockchain Technology** – Decentralization, immutability, transparency  
-- **QR Code / RFID** – Unique product identification  
-- **Smart Contracts** – Automated verification and validation  
+- **Smart Contracts (Solidity)** – Automated verification and validation  
 - **Distributed Ledger** – Secure storage of product lifecycle data  
 - **Cryptographic Hashing** – Ensures integrity and prevents tampering  
+- **Frontend (JavaScript, HTML/CSS)** – User interface for manufacturers & consumers  
+- **Backend (Python)** – Data analysis and verification engine  
 
 ---
 
 ## ⚙️ Methods Used
-1. **Product Registration** – Manufacturer registers product details on blockchain  
+1. **Product Registration** – Manufacturer registers product details & inner quality parameters on blockchain  
 2. **Unique ID Generation** – Each product assigned a hash/QR code  
-3. **Supply Chain Tracking** – Transactions recorded at every stage (manufacturer → distributor → retailer)  
-4. **Product Verification** – Consumers scan QR code to check authenticity  
-5. **Fraud Detection** – Mismatched/missing data indicates counterfeit product  
+3. **Multi-Layer Verification**  
+   - Secret Internal Code Verification  
+   - Precision Weight Fingerprinting  
+   - Visual Signature Verification  
+4. **Supply Chain Tracking** – Transactions recorded at every stage (manufacturer → distributor → retailer)  
+5. **Product Verification** – Consumers scan/enter details to check authenticity  
+6. **Fraud Detection** – Mismatched/missing data indicates counterfeit product  
 
 ---
 
-## 💻 Programming Languages
-- **Solidity** – Smart contract development  
-- **JavaScript** – Frontend & blockchain interaction  
-- **Python** – Backend services & data analysis  
-- **HTML/CSS** – User interface design  
+## 💻 Implementation
+- Blockchain platform with smart contract functionality  
+- Web interface for manufacturers and consumers  
+- Verification engine executes multi-layer authentication logic  
+- Audit module maintains verification history for transparency  
 
 ---
 
 ## ✅ Expected Outcome
 - Transparent and secure product tracking  
 - Easy consumer verification via QR/RFID scanning  
-- Reduced counterfeit circulation in supply chains  
+- Reliable detection of counterfeit products, especially substitution attacks  
 - Enhanced trust between manufacturers and consumers  
+- Scalable across industries without requiring special hardware  
 
 ---
 
@@ -68,17 +76,40 @@ This project leverages **Blockchain technology** to provide a **decentralized, t
 - Decentralized and tamper-proof verification  
 - Enhanced transparency and trust  
 - Real-time fraud detection  
-- Scalable across industries  
+- Hardware-free, cost-effective, and scalable  
+
+---
+
+## 🧪 Experimental Results
+- **Comparative Analysis**: Outperforms QR-code/serial-based systems in substitution detection  
+- **Performance Evaluation**: Multi-layer verification reduces false authentication cases  
+- **Reliability**: High detection accuracy with blockchain-backed transparency  
+
+---
+
+## ⚠️ Limitations
+- Manual weight measurement may introduce small errors  
+- Visual verification accuracy depends on lighting/camera quality  
+- Blockchain transaction latency and cost may affect large-scale deployment  
+
+---
+
+## 🔮 Future Scope
+- Integrating **machine learning** for automated image feature extraction  
+- Developing **mobile applications** for user-friendly verification  
+- Extending to industry-specific deployments (pharma, electronics, luxury goods)  
+- Collaboration with regulatory authorities for national-level counterfeit monitoring  
 
 ---
 
 ## 👥 Contributors
-- **23/777** – Udayveer Singh Shaktawat  
-- **23/722** – Anjali Jha  
-- **22/350** – Roshani Mahawar  
-- **22/513** – Manish Mahawar  
+- **Manish Mahawar** (22/513)  
+- **Roshani Mahawar** (22/350)  
+- **Anjali Jha** (23/722)  
+- **Udayveer Singh Shaktawat** (23/777)  
 
 ---
 
 ## 🏁 Conclusion
-Blockchain-based fake product detection systems **strengthen supply chain security** by ensuring product authenticity. With smart contracts and decentralized verification, counterfeit products can be identified efficiently, protecting both consumers and manufacturers.
+Blockchain-based fake product detection systems strengthen supply chain security by ensuring product authenticity. With **smart contracts** and **multi-layer inner quality verification**, counterfeit products can be identified efficiently, protecting both consumers and manufacturers.
+
