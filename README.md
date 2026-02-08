@@ -1,4 +1,8 @@
-# Detection of Fake Products Using Blockchain with Inner Quality Verification
+# TrueScan – Detection of Fake Products Using Blockchain with Inner Quality Verification
+
+🔗 **Live Demo:** [truescan-iqv.netlify.app](https://truescan-iqv.netlify.app)
+
+---
 
 ## 📌 Introduction
 Counterfeit products are a growing challenge in global supply chains and e-commerce. They cause financial losses to manufacturers and pose serious risks to consumers, especially in industries like **pharmaceuticals, electronics, and luxury goods**.  
@@ -112,5 +116,3 @@ This project leverages **Blockchain technology** to provide a decentralized, tra
 
 ## 🏁 Conclusion
 Blockchain-based fake product detection systems strengthen supply chain security by ensuring product authenticity. With **smart contracts** and **multi-layer inner quality verification**, counterfeit products can be identified efficiently, protecting both consumers and manufacturers.
-
->>>>>>> 2326dfaa3a0d4b406dd66c1ffb737a4c144fd250
