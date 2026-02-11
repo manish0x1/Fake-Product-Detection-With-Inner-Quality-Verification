@@ -1,6 +1,6 @@
 # TrueScan – Detection of Fake Products Using Blockchain with Inner Quality Verification
 
-🔗 **Live Demo:** [truescan-iqv.netlify.app](https://truescan-iqv.netlify.app)
+🔗 **Live Demo:** 
 
 ---
 
