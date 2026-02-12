@@ -1,189 +1,311 @@
 "use client";
-import { useState } from "react";
+
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
-  ShieldCheck,
-  Save,
+  BadgeCheck,
   Loader2,
-  Package,
-  Hash,
-  Scale,
-  Palette,
+  RefreshCw,
+  Save,
+  ShieldCheck,
 } from "lucide-react";
 
 export default function AdminPage() {
+  const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [productId, setProductId] = useState("");
+
+  const generateSecretCode = () => {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    let code = "TS-SEC-";
+    for (let i = 0; i < 10; i++) {
+      code += chars[Math.floor(Math.random() * chars.length)];
+    }
+    return code;
+  };
 
   const [data, setData] = useState({
+    company: "",
+    type: "",
     name: "",
-    secretCode: "",
     weight: "",
-    color: "#4f46e5",
+    color: "#6366f1",
+    secretCode: "",
   });
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setLoading(true);
+  useEffect(() => {
+    setData((prev) => ({
+      ...prev,
+      secretCode: generateSecretCode(),
+    }));
+  }, []);
 
+  const handleSubmit = () => {
+    setLoading(true);
     setTimeout(() => {
-      localStorage.setItem("product", JSON.stringify(data));
+      const id = `TS-${Date.now()}`;
+      const product = {
+        ...data,
+        id,
+        createdAt: new Date().toLocaleString(),
+      };
+      localStorage.setItem("product", JSON.stringify(product));
+      setProductId(id);
       setLoading(false);
       setSuccess(true);
     }, 2000);
   };
 
   const inputClass =
-    "w-full pl-10 pr-4 py-3.5 rounded-xl border border-gray-300 bg-white text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition";
+    "w-full px-6 py-4 rounded-xl bg-white/5 backdrop-blur-2xl border border-white/10 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition";
+
+  const securityScore =
+    data.company && data.name && data.weight ? 94 : 65;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-indigo-100 px-4 py-14">
-      <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-14">
+    <div className="relative min-h-screen bg-[#050816] text-white overflow-hidden">
 
-        {/* INFO */}
-        <div className="hidden lg:block">
-          <div className="sticky top-14 rounded-3xl bg-gradient-to-br from-indigo-600 to-indigo-500 text-white p-10 shadow-2xl">
-            <ShieldCheck size={48} className="mb-6" />
-            <h2 className="text-4xl font-bold mb-4">
-              TrueScan Manufacturer
-            </h2>
-            <p className="text-indigo-100 leading-relaxed">
-              Securely register genuine products using multi-layer physical
-              verification to prevent counterfeiting.
-            </p>
+      {/* ===== Animated Grid Background ===== */}
+      <div className="absolute inset-0 opacity-[0.06]">
+        <div
+          className="w-full h-full animate-gridMove"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px)",
+            backgroundSize: "60px 60px",
+          }}
+        />
+      </div>
 
-            <ul className="mt-8 space-y-3 text-sm">
-              <li>✔ Secret Internal Code</li>
-              <li>✔ Weight Fingerprint</li>
-              <li>✔ Color Signature</li>
-            </ul>
-          </div>
-        </div>
+      {/* ===== Floating Gradient Orbs ===== */}
+      <motion.div
+        animate={{ scale: [1, 1.2, 1] }}
+        transition={{ duration: 10, repeat: Infinity }}
+        className="absolute -top-40 -left-40 w-[500px] h-[500px] bg-indigo-600/30 rounded-full blur-3xl"
+      />
+      <motion.div
+        animate={{ scale: [1, 1.25, 1] }}
+        transition={{ duration: 12, repeat: Infinity }}
+        className="absolute -bottom-40 -right-40 w-[500px] h-[500px] bg-emerald-500/30 rounded-full blur-3xl"
+      />
 
-        {/* FORM */}
-        <div className="bg-white/90 backdrop-blur-xl border border-gray-200 rounded-3xl shadow-2xl p-10">
+      <div className="relative max-w-6xl mx-auto px-6 py-28 grid lg:grid-cols-2 gap-16">
 
-          <h1 className="text-3xl font-extrabold text-gray-900 mb-2">
-            Register New Product
+        {/* ===== LEFT PANEL ===== */}
+        <div>
+          <h1 className="text-4xl font-extrabold mb-4">
+            Enterprise Product Registration
           </h1>
-          <p className="text-gray-500 mb-10">
-            Create a secure blockchain-backed product identity
+          <p className="text-gray-400 mb-12">
+            Secure multi-layer blockchain-backed identity generation.
           </p>
 
-          {success && (
-            <div className="bg-green-100 border border-green-200 p-4 rounded-xl mb-8 text-green-800">
-              ✅ Product registered successfully  
-              <br />
-              Product ID: <b>TS-001</b>
+          {/* Step Indicator */}
+          {!success && (
+            <div className="flex gap-6 mb-10">
+              {[1, 2, 3].map((s) => (
+                <motion.div
+                  key={s}
+                  animate={{ scale: step === s ? 1.1 : 1 }}
+                  className={`h-3 w-3 rounded-full ${
+                    step >= s
+                      ? "bg-indigo-500 shadow-[0_0_15px_#6366f1]"
+                      : "bg-white/20"
+                  }`}
+                />
+              ))}
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-8">
+          {/* Form Card */}
+          <div className="relative rounded-3xl bg-white/5 backdrop-blur-3xl border border-white/10 p-10 shadow-[0_40px_100px_rgba(0,0,0,0.6)]">
 
-            {/* Product Name */}
-            <div>
-              <label className="text-sm font-medium text-gray-700">
-                Product Name
-              </label>
-              <div className="relative mt-2">
-                <Package size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
-                <input
-                  className={inputClass}
-                  placeholder="Luxury Watch Model X"
-                  onChange={(e) =>
-                    setData({ ...data, name: e.target.value })
-                  }
-                />
-              </div>
-            </div>
+            <AnimatePresence mode="wait">
 
-            {/* Secret Code */}
-            <div>
-              <label className="text-sm font-medium text-gray-700">
-                Secret Code
-              </label>
-              <div className="relative mt-2">
-                <Hash size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
-                <input
-                  className={inputClass}
-                  placeholder="Unique internal code"
-                  onChange={(e) =>
-                    setData({ ...data, secretCode: e.target.value })
-                  }
-                />
-              </div>
-            </div>
-
-            {/* Weight */}
-            <div>
-              <label className="text-sm font-medium text-gray-700">
-                Exact Weight (grams)
-              </label>
-              <div className="relative mt-2">
-                <Scale size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
-                <input
-                  type="number"
-                  step="0.01"
-                  className={inputClass}
-                  placeholder="100.50"
-                  onChange={(e) =>
-                    setData({ ...data, weight: e.target.value })
-                  }
-                />
-              </div>
-            </div>
-
-            {/* Color */}
-            <div>
-              <label className="text-sm font-medium text-gray-700">
-                Color Signature
-              </label>
-              <div className="flex items-center gap-5 mt-3">
-                <Palette className="text-gray-500" />
-                <input
-                  type="color"
-                  value={data.color}
-                  className="h-14 w-14 rounded-xl border border-gray-300 cursor-pointer"
-                  onChange={(e) =>
-                    setData({ ...data, color: e.target.value })
-                  }
-                />
-                <span className="font-mono text-gray-800">
-                  {data.color}
-                </span>
-              </div>
-            </div>
-
-            {/* Submit */}
-            <button
-              disabled={loading}
-              className="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-4 rounded-xl font-semibold flex items-center justify-center gap-2 shadow-lg transition"
-            >
-              {loading ? (
-                <>
-                  <Loader2 className="animate-spin" size={20} />
-                  Registering…
-                </>
+              {success ? (
+                <motion.div
+                  key="success"
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="text-center"
+                >
+                  <BadgeCheck size={70} className="mx-auto text-emerald-400 mb-4" />
+                  <h2 className="text-2xl font-bold">
+                    Product Registered
+                  </h2>
+                  <p className="mt-4 text-gray-400">
+                    ID:{" "}
+                    <span className="text-indigo-400 font-mono">
+                      {productId}
+                    </span>
+                  </p>
+                </motion.div>
               ) : (
-                <>
-                  <Save size={20} />
-                  Register Product
-                </>
+                <motion.div
+                  key={step}
+                  initial={{ opacity: 0, x: 40 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -40 }}
+                  transition={{ duration: 0.4 }}
+                  className="space-y-6"
+                >
+                  {step === 1 && (
+                    <>
+                      <input
+                        className={inputClass}
+                        placeholder="Company Name"
+                        onChange={(e) =>
+                          setData({ ...data, company: e.target.value })
+                        }
+                      />
+                      <input
+                        className={inputClass}
+                        placeholder="Product Type"
+                        onChange={(e) =>
+                          setData({ ...data, type: e.target.value })
+                        }
+                      />
+                      <button
+                        onClick={() => setStep(2)}
+                        className="w-full py-4 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 font-semibold hover:scale-105 transition"
+                      >
+                        Continue →
+                      </button>
+                    </>
+                  )}
+
+                  {step === 2 && (
+                    <>
+                      <input
+                        className={inputClass}
+                        placeholder="Product Name"
+                        onChange={(e) =>
+                          setData({ ...data, name: e.target.value })
+                        }
+                      />
+                      <input
+                        type="number"
+                        className={inputClass}
+                        placeholder="Exact Weight (grams)"
+                        onChange={(e) =>
+                          setData({ ...data, weight: e.target.value })
+                        }
+                      />
+                      <div className="flex gap-4">
+                        <button
+                          onClick={() => setStep(1)}
+                          className="flex-1 py-4 rounded-xl border border-white/10"
+                        >
+                          Back
+                        </button>
+                        <button
+                          onClick={() => setStep(3)}
+                          className="flex-1 py-4 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600"
+                        >
+                          Continue →
+                        </button>
+                      </div>
+                    </>
+                  )}
+
+                  {step === 3 && (
+                    <>
+                      <div className="flex gap-3">
+                        <input
+                          value={data.secretCode}
+                          readOnly
+                          className={`${inputClass} font-mono`}
+                        />
+                        <button
+                          onClick={() =>
+                            setData({
+                              ...data,
+                              secretCode: generateSecretCode(),
+                            })
+                          }
+                          className="px-4 rounded-xl bg-indigo-600"
+                        >
+                          <RefreshCw size={18} />
+                        </button>
+                      </div>
+
+                      <button
+                        onClick={handleSubmit}
+                        disabled={loading}
+                        className="w-full py-4 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 font-semibold shadow-xl hover:scale-105 transition"
+                      >
+                        {loading ? (
+                          <>
+                            <Loader2 className="animate-spin inline mr-2" size={18} />
+                            Registering...
+                          </>
+                        ) : (
+                          <>
+                            <Save className="inline mr-2" size={18} />
+                            Register Product
+                          </>
+                        )}
+                      </button>
+                    </>
+                  )}
+                </motion.div>
               )}
-            </button>
-          </form>
+            </AnimatePresence>
+          </div>
         </div>
+
+        {/* ===== RIGHT LIVE PREVIEW ===== */}
+        <div className="hidden lg:block">
+          <div className="rounded-3xl bg-white/5 backdrop-blur-3xl border border-white/10 p-10 shadow-2xl">
+
+            <div className="flex items-center gap-3 mb-6">
+              <ShieldCheck className="text-indigo-400" />
+              <h3 className="font-semibold text-lg">
+                Live Security Preview
+              </h3>
+            </div>
+
+            <div className="mb-6">
+              <p className="text-gray-400 text-sm mb-2">
+                Security Score
+              </p>
+              <div className="h-3 bg-white/10 rounded-full overflow-hidden">
+                <motion.div
+                  animate={{ width: `${securityScore}%` }}
+                  transition={{ duration: 0.6 }}
+                  className="h-full bg-gradient-to-r from-indigo-500 to-emerald-400"
+                />
+              </div>
+              <p className="text-indigo-400 mt-2 font-semibold">
+                {securityScore}% Tamper Resistance
+              </p>
+            </div>
+
+            <div className="text-gray-400 text-sm space-y-2">
+              <p>Company: {data.company || "—"}</p>
+              <p>Product: {data.name || "—"}</p>
+              <p>Weight: {data.weight || "—"} g</p>
+              <p className="font-mono text-indigo-400">
+                {data.secretCode}
+              </p>
+            </div>
+
+          </div>
+        </div>
+
       </div>
+
+      <style jsx global>{`
+        @keyframes gridMove {
+          0% { background-position: 0 0; }
+          100% { background-position: 60px 60px; }
+        }
+        .animate-gridMove {
+          animation: gridMove 25s linear infinite;
+        }
+      `}</style>
     </div>
   );
 }
-
-
-
-
-
-
-
-
-
-
 

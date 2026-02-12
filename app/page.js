@@ -1,188 +1,171 @@
 "use client";
 
-import Link from "next/link";
-import Tilt from "react-parallax-tilt";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { Canvas } from "@react-three/fiber";
+import { Float, Stars, OrbitControls } from "@react-three/drei";
 import {
   ShieldCheck,
   Box,
   ScanLine,
   ArrowRight,
-  Sparkles,
-  Layers,
+  MessageCircle,
+  X,
 } from "lucide-react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import Lenis from "lenis";
 
 export default function Home() {
+  const [chatOpen, setChatOpen] = useState(false);
+  const [messages, setMessages] = useState([
+    { role: "bot", text: "👋 Hi! I’m TrueScan AI. How can I help you?" },
+  ]);
+  const [input, setInput] = useState("");
+
+  useEffect(() => {
+    const lenis = new Lenis({ smooth: true });
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+  }, []);
+
+  const sendMessage = () => {
+    if (!input.trim()) return;
+
+    const userMsg = { role: "user", text: input };
+    let botReply = "I can help with verification, registration, or security info.";
+
+    if (input.toLowerCase().includes("verify"))
+      botReply = "To verify a product, go to the Verify page and enter the secret code.";
+    if (input.toLowerCase().includes("register"))
+      botReply = "Manufacturers can register products via the Admin Portal.";
+    if (input.toLowerCase().includes("security"))
+      botReply = "TrueScan uses multi-layer physical validation + blockchain immutability.";
+
+    setMessages((prev) => [...prev, userMsg, { role: "bot", text: botReply }]);
+    setInput("");
+  };
+
   return (
-    <div className="relative min-h-screen bg-gradient-to-br from-indigo-50 via-white to-emerald-50 overflow-hidden">
+    <div className="relative min-h-screen bg-[#050816] text-white overflow-hidden">
 
-      {/* ===== Animated Background Energy ===== */}
-      <motion.div
-        animate={{ scale: [1, 1.15, 1], opacity: [0.25, 0.35, 0.25] }}
-        transition={{ duration: 14, repeat: Infinity }}
-        className="absolute -top-48 -left-48 w-[600px] h-[600px] bg-indigo-500 rounded-full blur-[120px]"
-      />
-      <motion.div
-        animate={{ scale: [1, 1.2, 1], opacity: [0.25, 0.35, 0.25] }}
-        transition={{ duration: 16, repeat: Infinity }}
-        className="absolute -bottom-48 -right-48 w-[600px] h-[600px] bg-emerald-500 rounded-full blur-[120px]"
-      />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-6 py-32">
-
-        {/* ================= HERO ================= */}
-        <motion.div
-          initial={{ opacity: 0, y: 80 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
-          className="text-center max-w-4xl mx-auto mb-32"
-        >
-          <motion.div
-            initial={{ scale: 0.6 }}
-            animate={{ scale: 1 }}
-            transition={{ duration: 0.8 }}
-            className="mx-auto h-24 w-24 rounded-3xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-[0_25px_80px_rgba(79,70,229,0.5)] mb-10"
-          >
-            <ShieldCheck size={48} className="text-white" />
-          </motion.div>
-
-          <h1 className="text-6xl md:text-7xl font-extrabold text-gray-900 tracking-tight">
-            True<span className="text-indigo-600">Scan</span>
-          </h1>
-
-          <p className="mt-10 text-xl md:text-2xl text-gray-700 leading-relaxed font-medium">
-            A next-generation{" "}
-            <span className="font-semibold text-indigo-600">
-              multi-layer physical verification
-            </span>{" "}
-            system powered by blockchain to eliminate counterfeit risks
-            across global supply chains.
-          </p>
-
-          {/* Trust strip */}
-          <div className="mt-12 flex flex-wrap justify-center gap-4">
-            {[
-              "Enterprise-Grade Security",
-              "Tamper-Resistant Design",
-              "Audit-Ready Architecture",
-            ].map((item) => (
-              <span
-                key={item}
-                className="px-6 py-2 rounded-full bg-white/80 backdrop-blur border border-gray-200 text-indigo-600 font-semibold shadow hover:scale-105 transition"
-              >
-                {item}
-              </span>
-            ))}
-          </div>
-
-          {/* CTA */}
-          <div className="mt-16 flex flex-wrap justify-center gap-6">
-            <Link
-              href="/verify"
-              className="px-10 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-bold shadow-2xl hover:scale-110 transition"
-            >
-              Verify a Product
-            </Link>
-            <Link
-              href="/admin"
-              className="px-10 py-4 rounded-2xl bg-white border border-gray-200 text-gray-800 font-bold hover:bg-gray-50 transition"
-            >
-              Manufacturer Portal
-            </Link>
-          </div>
-        </motion.div>
-
-        {/* ================= FEATURE CARDS ================= */}
-        <div className="grid md:grid-cols-2 gap-20">
-
-          {/* Manufacturer */}
-          <motion.div
-            initial={{ opacity: 0, y: 60 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9 }}
-          >
-            <Tilt tiltMaxAngleX={8} tiltMaxAngleY={8}>
-              <div className="relative rounded-[2.8rem] bg-white/85 backdrop-blur-xl border border-gray-200 shadow-2xl p-16 hover:shadow-[0_40px_120px_rgba(79,70,229,0.35)] transition">
-
-                <Box size={52} className="text-indigo-600 mb-12" />
-
-                <h2 className="text-3xl font-bold text-gray-900 mb-6">
-                  Manufacturer Authentication Engine
-                </h2>
-
-                <p className="text-gray-600 text-lg leading-relaxed mb-14">
-                  Register genuine products using cryptographic identifiers,
-                  physical fingerprints, and visual signatures — all immutably
-                  anchored on blockchain infrastructure.
-                </p>
-
-                <div className="flex items-center text-indigo-600 font-semibold gap-3 text-lg">
-                  Register Products <ArrowRight size={22} />
-                </div>
-              </div>
-            </Tilt>
-          </motion.div>
-
-          {/* Consumer */}
-          <motion.div
-            initial={{ opacity: 0, y: 60 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9, delay: 0.1 }}
-          >
-            <Tilt tiltMaxAngleX={8} tiltMaxAngleY={8}>
-              <div className="relative rounded-[2.8rem] bg-white/85 backdrop-blur-xl border border-gray-200 shadow-2xl p-16 hover:shadow-[0_40px_120px_rgba(16,185,129,0.35)] transition">
-
-                <ScanLine size={52} className="text-emerald-600 mb-12" />
-
-                <h2 className="text-3xl font-bold text-gray-900 mb-6">
-                  Consumer Verification Interface
-                </h2>
-
-                <p className="text-gray-600 text-lg leading-relaxed mb-14">
-                  Verify authenticity through a structured, multi-layer
-                  inspection framework designed to detect substitution,
-                  tampering, and counterfeit manipulation in real time.
-                </p>
-
-                <div className="flex items-center text-emerald-600 font-semibold gap-3 text-lg">
-                  Verify Product <ArrowRight size={22} />
-                </div>
-              </div>
-            </Tilt>
-          </motion.div>
-        </div>
-
-        {/* ================= FINAL IMPACT ================= */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.2 }}
-          className="mt-36 text-center max-w-4xl mx-auto"
-        >
-          <div className="inline-flex items-center gap-3 text-indigo-600 font-semibold mb-6">
-            <Layers size={18} />
-            Enterprise Trust Infrastructure
-          </div>
-
-          <p className="text-base md:text-lg text-gray-700 font-medium leading-relaxed">
-            Built on{" "}
-            <span className="font-semibold text-indigo-600">
-              blockchain-backed immutability
-            </span>{" "}
-            to deliver transparency, traceability, and audit-grade verification
-            for modern, high-risk supply chains.
-          </p>
-
-          <p className="mt-4 text-sm text-gray-400 leading-relaxed">
-            Every verification event is cryptographically secured and aligned
-            with enterprise compliance, regulatory, and audit standards.
-          </p>
-        </motion.div>
-
+      {/* 3D BACKGROUND */}
+      <div className="absolute inset-0 -z-10">
+        <Canvas>
+          <Stars radius={100} depth={50} count={5000} factor={4} fade />
+          <Float speed={2} rotationIntensity={2} floatIntensity={2}>
+            <mesh>
+              <sphereGeometry args={[1.5, 64, 64]} />
+              <meshStandardMaterial color="#6366f1" emissive="#4f46e5" />
+            </mesh>
+          </Float>
+          <ambientLight intensity={0.5} />
+          <directionalLight position={[3, 3, 3]} />
+          <OrbitControls enableZoom={false} autoRotate autoRotateSpeed={1} />
+        </Canvas>
       </div>
+
+      {/* HERO */}
+      <section className="relative z-10 max-w-7xl mx-auto px-6 py-40 text-center">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.6 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1 }}
+          className="mx-auto h-28 w-28 rounded-3xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-[0_0_100px_rgba(99,102,241,0.6)] mb-12"
+        >
+          <ShieldCheck size={52} />
+        </motion.div>
+
+        <h1 className="text-6xl md:text-7xl font-extrabold tracking-tight">
+          True
+          <span className="bg-gradient-to-r from-indigo-400 to-emerald-400 bg-clip-text text-transparent">
+            Scan
+          </span>
+        </h1>
+
+        <p className="mt-10 text-xl text-gray-300 max-w-3xl mx-auto">
+          Multi-layer physical verification powered by blockchain-backed immutability.
+        </p>
+
+        <div className="mt-16 flex justify-center gap-6">
+          <Link
+            href="/verify"
+            className="px-10 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 font-bold shadow-2xl"
+          >
+            Verify Product →
+          </Link>
+
+          <Link
+            href="/admin"
+            className="px-10 py-4 rounded-2xl bg-white/5 backdrop-blur border border-white/20 font-bold"
+          >
+            Manufacturer Portal
+          </Link>
+        </div>
+      </section>
+
+      {/* AI FLOAT BUTTON */}
+      <motion.button
+        whileHover={{ scale: 1.1 }}
+        onClick={() => setChatOpen(true)}
+        className="fixed bottom-8 right-8 h-16 w-16 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 shadow-[0_0_40px_rgba(99,102,241,0.6)] flex items-center justify-center z-50"
+      >
+        <MessageCircle size={28} />
+      </motion.button>
+
+      {/* AI CHAT PANEL */}
+      <AnimatePresence>
+        {chatOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: 100 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 100 }}
+            className="fixed bottom-24 right-8 w-96 rounded-3xl bg-white/5 backdrop-blur-3xl border border-white/10 shadow-2xl p-6 z-50"
+          >
+            {/* Header */}
+            <div className="flex justify-between items-center mb-4">
+              <h3 className="font-bold text-indigo-400">TrueScan AI</h3>
+              <button onClick={() => setChatOpen(false)}>
+                <X size={18} />
+              </button>
+            </div>
+
+            {/* Messages */}
+            <div className="h-64 overflow-y-auto space-y-3 text-sm mb-4">
+              {messages.map((msg, i) => (
+                <div
+                  key={i}
+                  className={`p-3 rounded-xl ${
+                    msg.role === "bot"
+                      ? "bg-indigo-600/20 text-indigo-300"
+                      : "bg-white/10 text-white text-right"
+                  }`}
+                >
+                  {msg.text}
+                </div>
+              ))}
+            </div>
+
+            {/* Input */}
+            <div className="flex gap-2">
+              <input
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="Ask something..."
+                className="flex-1 px-4 py-2 rounded-xl bg-white/10 border border-white/10 text-white outline-none"
+              />
+              <button
+                onClick={sendMessage}
+                className="px-4 py-2 rounded-xl bg-indigo-600"
+              >
+                Send
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
